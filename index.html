@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>泛知识·直播打开理由 WK19→WK20 拆解分析</title>
+<title>泛知识·直播打开理由 WK19→WK20 拆解（新名单474人）</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <style>
   :root {
@@ -19,36 +19,35 @@
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-  .hero { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; position: relative; overflow: hidden; }
+  .hero { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; position: relative; overflow: hidden; }
   .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at 50% 0%, rgba(76,175,80,0.15) 0%, transparent 60%); animation: heroGlow 8s ease-in-out infinite alternate; }
   @keyframes heroGlow { 0% { transform: translate(0,0); opacity: 0.5; } 100% { transform: translate(5%,5%); opacity: 1; } }
   .hero > * { position: relative; z-index: 1; }
-  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; background: rgba(76,175,80,0.12); border: 1px solid rgba(76,175,80,0.25); border-radius: 100px; font-size: 13px; color: var(--accent5); letter-spacing: 1px; margin-bottom: 32px; }
-  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; background: linear-gradient(135deg, #fff 0%, #a5d6a7 50%, var(--accent5) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; background: rgba(76,175,80,0.12); border: 1px solid rgba(76,175,80,0.25); border-radius: 100px; font-size: 13px; color: var(--up); letter-spacing: 1px; margin-bottom: 32px; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; background: linear-gradient(135deg, #fff 0%, #a5d6a7 50%, var(--up) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
   .hero-sub { font-size: 1.05rem; color: var(--text-dim); max-width: 600px; margin: 24px auto 40px; }
-  .hero-kpi { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
-  .hero-kpi-item { text-align: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 32px; }
-  .hero-kpi-item .num { font-size: 2rem; font-weight: 800; }
+  .hero-kpi { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .hero-kpi-item { text-align: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 28px; }
+  .hero-kpi-item .num { font-size: 1.8rem; font-weight: 800; }
   .hero-kpi-item .num.up { color: var(--up); }
   .hero-kpi-item .num.down { color: var(--down); }
-  .hero-kpi-item .label { font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
-
+  .hero-kpi-item .num.flat { color: var(--flat); }
+  .hero-kpi-item .label { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0 24px; height: 56px; display: flex; align-items: center; background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
   .nav-brand { font-weight: 700; font-size: 14px; }
   .nav-links { display: flex; gap: 20px; list-style: none; font-size: 13px; margin-left: auto; }
   .nav-links a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
   .nav-links a:hover { color: var(--text); }
-
   .section { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
   .section-header { margin-bottom: 48px; text-align: center; }
-  .section-tag { display: inline-block; padding: 4px 14px; background: rgba(255,87,34,0.1); border: 1px solid rgba(255,87,34,0.2); border-radius: 100px; font-size: 12px; color: var(--accent); letter-spacing: 2px; margin-bottom: 12px; }
-  .section-tag.big { background: rgba(244,67,54,0.1); border-color: rgba(244,67,54,0.2); color: var(--down); }
-  .section-tag.mid { background: rgba(255,152,0,0.1); border-color: rgba(255,152,0,0.2); color: var(--flat); }
-  .section-tag.small { background: rgba(33,150,243,0.1); border-color: rgba(33,150,243,0.2); color: var(--accent4); }
+  .section-tag { display: inline-block; padding: 4px 14px; border-radius: 100px; font-size: 12px; letter-spacing: 2px; margin-bottom: 12px; }
+  .section-tag.logic { background: rgba(156,39,176,0.1); border: 1px solid rgba(156,39,176,0.2); color: var(--accent6); }
+  .section-tag.big { background: rgba(76,175,80,0.1); border: 1px solid rgba(76,175,80,0.2); color: var(--up); }
+  .section-tag.mid { background: rgba(255,152,0,0.1); border: 1px solid rgba(255,152,0,0.2); color: var(--flat); }
+  .section-tag.small { background: rgba(33,150,243,0.1); border: 1px solid rgba(33,150,243,0.2); color: var(--accent4); }
+  .section-tag.action { background: rgba(244,67,54,0.1); border: 1px solid rgba(244,67,54,0.2); color: var(--down); }
   .section-header h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; margin-bottom: 12px; }
   .section-header p { color: var(--text-dim); max-width: 600px; margin: 0 auto; font-size: 0.95rem; }
-
   .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
   .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: all 0.3s ease; }
   .card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
@@ -57,29 +56,52 @@
   .card .card-num.up { color: var(--up); }
   .card .card-num.down { color: var(--down); }
   .card p { font-size: 0.88rem; color: var(--text-dim); line-height: 1.5; }
-
-  .insight-box { background: rgba(255,87,34,0.08); border: 1px solid rgba(255,87,34,0.2); border-radius: var(--radius-sm); padding: 20px 24px; margin: 24px 0; }
-  .insight-box h4 { font-size: 0.9rem; color: var(--accent); margin-bottom: 8px; }
+  .logic-box { background: rgba(156,39,176,0.08); border: 1px solid rgba(156,39,176,0.2); border-radius: var(--radius); padding: 32px; margin: 24px 0; }
+  .logic-box h3 { color: var(--accent6); font-size: 1.2rem; margin-bottom: 16px; }
+  .logic-box .logic-step { margin-bottom: 20px; }
+  .logic-box .logic-step h4 { font-size: 0.95rem; margin-bottom: 8px; }
+  .logic-box .logic-step p { font-size: 0.88rem; color: var(--text-dim); }
+  .logic-box .logic-step .why { display: inline-block; padding: 2px 8px; background: rgba(255,152,0,0.1); border-radius: 4px; color: var(--flat); font-size: 0.75rem; margin-left: 4px; }
+  .insight-box { background: rgba(76,175,80,0.08); border: 1px solid rgba(76,175,80,0.2); border-radius: var(--radius-sm); padding: 20px 24px; margin: 24px 0; }
+  .insight-box h4 { font-size: 0.9rem; color: var(--accent5); margin-bottom: 8px; }
   .insight-box p { font-size: 0.88rem; color: var(--text-dim); }
-
+  .insight-box p strong { color: var(--text); }
+  .insight-box.warn { background: rgba(255,152,0,0.08); border-color: rgba(255,152,0,0.2); }
+  .insight-box.warn h4 { color: var(--flat); }
+  .insight-box.danger { background: rgba(244,67,54,0.08); border-color: rgba(244,67,54,0.2); }
+  .insight-box.danger h4 { color: var(--down); }
   .data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.88rem; }
   .data-table th { text-align: left; padding: 14px 16px; background: rgba(255,255,255,0.03); border-bottom: 2px solid var(--border); font-weight: 600; color: var(--text-dim); font-size: 0.78rem; }
   .data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
   .data-table tr:hover td { background: rgba(255,255,255,0.02); }
   .up-text { color: var(--up); font-weight: 600; }
   .down-text { color: var(--down); font-weight: 600; }
-
+  .flat-text { color: var(--flat); font-weight: 600; }
   .chart-box { width: 100%; height: 350px; margin: 24px 0; }
-
+  .chart-box.sm { height: 260px; }
   .priority-tag { display: inline-flex; padding: 2px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
   .priority-tag.high { background: rgba(244,67,54,0.15); color: var(--down); }
   .priority-tag.medium { background: rgba(255,152,0,0.15); color: var(--flat); }
   .priority-tag.low { background: rgba(33,150,243,0.15); color: var(--accent4); }
-
   .footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; }
   .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
   .fade-in.visible { opacity: 1; transform: translateY(0); }
-  @media (max-width: 640px) { .section { padding: 48px 16px; } .hero-kpi { gap: 16px; } }
+  .flow-diagram { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 24px; margin: 24px 0; flex-wrap: wrap; }
+  .flow-node { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; text-align: center; min-width: 120px; }
+  .flow-node.big { border-color: rgba(76,175,80,0.4); }
+  .flow-node.mid { border-color: rgba(255,152,0,0.4); }
+  .flow-node.small { border-color: rgba(33,150,243,0.4); }
+  .flow-node h5 { font-size: 0.85rem; margin-bottom: 4px; }
+  .flow-node p { font-size: 0.75rem; color: var(--text-dim); }
+  .flow-arrow { color: var(--text-dim); font-size: 1.5rem; }
+  .change-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+  .change-badge.id-change { background: rgba(255,152,0,0.15); color: var(--flat); }
+  @media (max-width: 640px) {
+    .section { padding: 48px 16px; }
+    .hero-kpi { gap: 16px; }
+    .flow-diagram { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
 </style>
 </head>
 <body>
@@ -87,22 +109,83 @@
 <nav class="nav">
   <div class="nav-brand">🦐 泛知识·直播打开理由</div>
   <ul class="nav-links">
+    <li><a href="#logic">食用逻辑</a></li>
     <li><a href="#big">大·总量</a></li>
     <li><a href="#mid">中·结构</a></li>
     <li><a href="#small">小·个案</a></li>
-    <li><a href="#action">行动建议</a></li>
+    <li><a href="#action">调研方向</a></li>
   </ul>
 </nav>
 
 <section class="hero">
-  <div class="hero-badge">项目督导 · WK19→WK20 · 周对比拆解</div>
-  <h1>直播打开理由 +13.2%</h1>
-  <p class="hero-sub">175.3万 → 198.4万 | 59%个体下降但总量涨 | 少数头部大涨抵消多数小幅下跌</p>
+  <div class="hero-badge">泛知识·直播打开理由 · WK19→WK20 · 新名单474人 <span class="change-badge id-change">ID名单已更新</span></div>
+  <h1>总量微涨0.76%，但头部涨、腰部跌</h1>
+  <p class="hero-sub">表面上总量持平 → 实际是头部主播集中效应加强，腰部主播在流失 → 不是"稳了"，而是"分化加剧"</p>
   <div class="hero-kpi">
-    <div class="hero-kpi-item"><div class="num up">+13.2%</div><div class="label">直播打开理由总量变化</div></div>
-    <div class="hero-kpi-item"><div class="num down">59%</div><div class="label">个体下降占比</div></div>
-    <div class="hero-kpi-item"><div class="num">406</div><div class="label">有直播数据的主播数</div></div>
-    <div class="hero-kpi-item"><div class="num up">+16.7%</div><div class="label">T1头部变化率</div></div>
+    <div class="hero-kpi-item"><div class="num up">+0.76%</div><div class="label">总量变化</div></div>
+    <div class="hero-kpi-item"><div class="num up">+3.9%</div><div class="label">头部变化</div></div>
+    <div class="hero-kpi-item"><div class="num down">-9.8%</div><div class="label">腰部变化</div></div>
+    <div class="hero-kpi-item"><div class="num flat">351→353</div><div class="label">活跃主播数</div></div>
+  </div>
+</section>
+
+<!-- ===== 食用逻辑 ===== -->
+<section id="logic" class="section">
+  <div class="section-header fade-in">
+    <div class="section-tag logic">🧠 食用逻辑 · 先懂方法，再看结论</div>
+    <h2>这份报告怎么读？</h2>
+    <p>三层递进：总量→结构→个案，每层回答一个不同的问题</p>
+  </div>
+
+  <div class="flow-diagram fade-in">
+    <div class="flow-node big"><h5>🔴 大</h5><p>总量变了多少？</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node mid"><h5>🟡 中</h5><p>谁在变？结构变了没？</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node small"><h5>🔵 小</h5><p>具体是谁？接下来怎么查？</p></div>
+  </div>
+
+  <div class="logic-box fade-in">
+    <h3>这个指标是什么？</h3>
+    <div class="logic-step">
+      <p>"直播打开理由"指的是用户<strong>因为什么原因点进了直播间</strong>。比如"因为关注了这个人所以点进来"、"因为首页推荐了这个直播所以点进来"——每个理由算一次归因，加起来就是总量。474个泛知识主播，每个人每周被多少个"打开理由"归因 → 反映了这个主播被用户看到、点进来的总频次。</p>
+    </div>
+  </div>
+
+  <div class="logic-box fade-in">
+    <h3>🔴 大层逻辑：总量变了多少？</h3>
+    <div class="logic-step">
+      <h4>看什么？总量 + 活跃人数 <span class="why">为什么看两个？</span></h4>
+      <p>总量告诉你"整体情况"，活跃人数告诉你"参与面"。总量涨但人数跌 → 集中效应（少数人拉高了总量）；总量跌但人数涨 → 碎片化（很多人各贡献一点但都不够）。</p>
+    </div>
+    <div class="logic-step">
+      <h4>关键判断 <span class="why">为什么总量只+0.76%很危险？</span></h4>
+      <p>总量+0.76%看似"稳了"，但拆开看：<strong>头部+3.9%，腰部-9.8%</strong> → 头部主播越来越强，腰部主播越来越弱 → 这是<strong>马太效应加剧</strong>的信号。就像公司营收没变，但Top10员工贡献占比从60%涨到80%——其他人在逐渐失去作用。</p>
+    </div>
+  </div>
+
+  <div class="logic-box fade-in">
+    <h3>🟡 中层逻辑：谁在变？结构变了没？</h3>
+    <div class="logic-step">
+      <h4>维度① 人群占比 <span class="why">为什么？</span></h4>
+      <p>上升139人 vs 下降190人 → 下降的人更多 → 多数人在跌，少数人在涨 → 不是集体繁荣，而是<strong>少数头部在拉高总量</strong>。</p>
+    </div>
+    <div class="logic-step">
+      <h4>维度② T分层（头部20%/腰部60%/尾部20%） <span class="why">为什么？</span></h4>
+      <p>头部+3.9%（涨了），腰部-9.8%（跌了） → <strong>头部在吸走腰部的流量</strong> → 长期看腰部主播会继续萎缩，项目需要腰部支撑增长空间。</p>
+    </div>
+    <div class="logic-step">
+      <h4>维度③ ID名单变化 <span class="why">为什么特别关注？</span></h4>
+      <p>本次名单从406人→474人，新增139人、移除71人 → <strong>名单更新直接影响总量方向</strong>（旧名单-10.3%，新名单+0.76%） → 新增的人贡献更多WK20数据 → 需要确认是"名单优化"还是"人为挑选"。</p>
+    </div>
+  </div>
+
+  <div class="logic-box fade-in">
+    <h3>🔵 小层逻辑：具体是谁？接下来怎么查？</h3>
+    <div class="logic-step">
+      <h4>TOP5上升 + TOP5下降 + 停播预警 + 新入局 <span class="why">为什么？</span></h4>
+      <p>数据告诉你"变了"，但不知道"为什么变了"。小层<strong>指出应该去问谁、问什么</strong>——哪个头部主播突然爆发了？是内容策略变了还是算法推荐变了？哪个腰部主播跌了需要干预？</p>
+    </div>
   </div>
 </section>
 
@@ -110,172 +193,190 @@
 <section id="big" class="section">
   <div class="section-header fade-in">
     <div class="section-tag big">大 · 总数变化</div>
-    <h2>总量涨了，但结构在分化</h2>
-    <p>直播打开理由总量+13.2%，但这个数字掩盖了内部分化的真相</p>
+    <h2>总量微涨0.76%，但拆开看头部涨腰部跌</h2>
+    <p>不是"稳了"，而是"分化加剧"</p>
   </div>
   <div class="card-grid fade-in">
     <div class="card">
-      <div class="card-num up">1,983,858</div>
-      <h3>WK20 直播打开理由</h3>
-      <p>WK19为1,753,287，净增230,571</p>
+      <div class="card-num up">1,693,026 → 1,705,884</div>
+      <h3>直播打开理由总量</h3>
+      <p>+0.76% | 微涨，看似平稳</p>
     </div>
     <div class="card">
-      <div class="card-num up">+13.2%</div>
-      <h3>总量变化率</h3>
-      <p>看起来涨得不错，但…</p>
+      <div class="card-num up">+3.9%</div>
+      <h3>头部(74人)变化</h3>
+      <p>头部在涨，贡献了大部分增量</p>
     </div>
     <div class="card">
-      <div class="card-num down">59%</div>
-      <h3>个体下降占比</h3>
-      <p>238人在降，166人在涨 → 多数人跌少数人撑</p>
+      <div class="card-num down">-9.8%</div>
+      <h3>腰部(224人)变化</h3>
+      <p>腰部在跌！多数主播在萎缩</p>
+    </div>
+    <div class="card">
+      <div class="card-num flat">351 → 353</div>
+      <h3>活跃主播数</h3>
+      <p>+2人 | 参与面基本不变</p>
     </div>
   </div>
-  <div class="insight-box fade-in">
-    <h4>⚠️ 核心矛盾</h4>
-    <p>总量+13.2% 但 59%个体在降 → 这不是"集体变好"，而是<strong>"少数头部暴涨 + 多数人小幅下跌"</strong>。就像一个班平均分涨了，但60%的学生实际考得更差——平均分被几个学霸拉高了。</p>
+
+  <table class="data-table fade-in">
+    <thead><tr><th>指标</th><th>WK19</th><th>WK20</th><th>变化率</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>总量</td><td>1,693,026</td><td>1,705,884</td><td class="up-text">+0.76%</td><td>微涨，看似平稳</td></tr>
+      <tr><td>头部(20%)</td><td>1,304,694</td><td>1,355,142</td><td class="up-text">+3.9%</td><td>头部集中效应加剧</td></tr>
+      <tr><td>腰部(60%)</td><td>386,331</td><td>348,662</td><td class="down-text">-9.8%</td><td>⚠️ 腰部大面积萎缩</td></tr>
+      <tr><td>尾部(20%)</td><td>2,001</td><td>2,080</td><td class="up-text">+3.9%</td><td>尾部微小增长</td></tr>
+      <tr><td>活跃主播</td><td>351</td><td>353</td><td class="up-text">+2</td><td>参与面基本不变</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight-box warn fade-in">
+    <h4>⚠️ 核心判断：总量微涨掩盖了腰部萎缩</h4>
+    <p>总量+0.76%看似"稳了" → 但拆开看<strong>头部+3.9%掩盖了腰部-9.8%</strong> → 这是<strong>马太效应加剧</strong>的信号。就像班级平均分没变，但只有前10名在涨，其他30人在跌 → 不是"整体稳定"，而是"分化加剧"。腰部是增长潜力所在，腰部持续萎缩 → 项目长期增长空间在缩小。</p>
   </div>
+
   <div id="chart-bridge" class="chart-box fade-in"></div>
 </section>
 
 <!-- ===== 中 ===== -->
 <section id="mid" class="section">
   <div class="section-header fade-in">
-    <div class="section-tag mid">中 · 人群占比 + T分层</div>
-    <h2>谁在涨？谁在跌？哪个分层最危险？</h2>
+    <div class="section-tag mid">中 · 结构拆解</div>
+    <h2>下降190人 > 上升139人，多数人在跌</h2>
   </div>
 
   <div class="card-grid fade-in">
     <div class="card">
-      <div class="card-num up">166人</div>
-      <h3>直播打开理由上升</h3>
-      <p>占比41%，头部主播涨3-4倍</p>
+      <div class="card-num up">139人</div>
+      <h3>打开理由上升</h3>
+      <p>约37%，少数头部拉高总量</p>
     </div>
     <div class="card">
-      <div class="card-num down">238人</div>
-      <h3>直播打开理由下降</h3>
-      <p>占比59%，多数人小幅跌</p>
+      <div class="card-num down">190人</div>
+      <h3>打开理由下降</h3>
+      <p>约51%，多数人在萎缩</p>
     </div>
     <div class="card">
-      <div class="card-num" style="color:var(--flat)">109人</div>
-      <h3>直播天数减少</h3>
-      <p>4人完全停播（5-7天→0-1天）</p>
+      <div class="card-num down">21人</div>
+      <h3>停播(WK20=0)</h3>
+      <p>约6%，上周有数据这周彻底消失</p>
+    </div>
+    <div class="card">
+      <div class="card-num up">23人</div>
+      <h3>新入局(WK19=0)</h3>
+      <p>约6%，首次出现打开理由数据</p>
     </div>
   </div>
 
-  <div id="chart-pie" class="chart-box fade-in"></div>
+  <div class="insight-box warn fade-in">
+    <h4>⚠️ 下降人数(190) > 上升人数(139)</h4>
+    <p>多数主播在萎缩 → 少数头部主播拉高总量 → <strong>不是集体繁荣而是头部集中</strong>。加上腰部-9.8% → 腰部主播正在流失打开理由归因 → 需要关注腰部扶持策略。</p>
+  </div>
 
-  <h3 class="fade-in" style="margin-top:48px;text-align:center;">T分层变化率对比</h3>
   <div id="chart-tier" class="chart-box fade-in"></div>
 
-  <table class="data-table fade-in">
-    <thead>
-      <tr><th>分层</th><th>人数</th><th>WK19占比</th><th>↑↓分布</th><th>变化率</th><th>判断</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>T1·头部(20%)</td><td>81人</td><td>77%</td><td>38↑ 43↓</td><td class="up-text">+16.7%</td><td>头部涨但43人降，分化严重</td></tr>
-      <tr><td>T2·腰部(60%)</td><td>243人</td><td>23%</td><td>88↑ <span class="down-text">154↓</span></td><td style="color:var(--flat)">+0.1%</td><td>🔴 几乎停滞！最危险分层</td></tr>
-      <tr><td>T3·尾部(20%)</td><td>82人</td><td>&lt;1%</td><td>40↑ 41↓</td><td class="up-text">+386.8%</td><td>基数极小，影响可忽略</td></tr>
-    </tbody>
-  </table>
-
-  <div class="insight-box fade-in">
-    <h4>🔴 最值得关注的分层：T2腰部</h4>
-    <p>T2腰部+0.1%几乎零增长，154人在下降 → 这是项目健康的<strong>最大风险信号</strong>。如果T1头部也开始跌，总量会崩盘。</p>
+  <div class="insight-box danger fade-in">
+    <h4>🔴 ID名单变化对结论的影响</h4>
+    <p><strong>旧名单(406人)：总量-10.3%</strong> → <strong>新名单(474人)：总量+0.76%</strong> → 方向完全反转！新增139人贡献了更多WK20数据 → 需确认：①名单更新是业务调整还是数据口径变化？②新增的139人是否在旧名单时段(WK19)就没有数据？③结论是否因为名单选择而翻转？</p>
   </div>
 </section>
 
 <!-- ===== 小 ===== -->
 <section id="small" class="section">
   <div class="section-header fade-in">
-    <div class="section-tag small">小 · 代表个案 + 重合规律</div>
-    <h2>具体是谁？有什么共性？</h2>
+    <div class="section-tag small">小 · 代表个案</div>
+    <h2>谁爆发了？谁萎缩了？谁停播了？</h2>
   </div>
 
-  <h3 class="fade-in">🔴 TOP5直播打开理由下降最严重</h3>
+  <h3 class="fade-in">🟢 TOP5打开理由上升</h3>
   <table class="data-table fade-in">
-    <thead>
-      <tr><th>#</th><th>主播ID</th><th>WK19</th><th>WK20</th><th>降幅</th><th>直播天数</th><th>痛点</th></tr>
-    </thead>
+    <thead><tr><th>#</th><th>主播ID</th><th>WK19</th><th>WK20</th><th>增幅</th><th>增量</th><th>判断</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>3209023360</td><td>9,553</td><td>59</td><td class="down-text">-99.4%</td><td>7→7</td><td>天天播但没人因你打开APP</td></tr>
-      <tr><td>2</td><td>288159257</td><td>15,587</td><td>3,211</td><td class="down-text">-79.4%</td><td>6→5</td><td>直播影响力接近消失</td></tr>
-      <tr><td>3</td><td>395184594</td><td>18,346</td><td>9,021</td><td class="down-text">-50.8%</td><td>7→7</td><td>全勤直播吸引力腰斩</td></tr>
-      <tr><td>4</td><td>3351403984</td><td>58,195</td><td>37,130</td><td class="down-text">-36.2%</td><td>7→7</td><td>头部主播也在跌</td></tr>
-      <tr><td>5</td><td>1274021498</td><td>26,262</td><td>17,037</td><td class="down-text">-35.1%</td><td>7→7</td><td>降幅稳定，可能周期性</td></tr>
+      <tr><td>1</td><td><strong>540042297</strong></td><td>7,266</td><td>33,812</td><td class="up-text">+365%</td><td>+26,546</td><td>🔥爆发型，从腰部冲入头部</td></tr>
+      <tr><td>2</td><td><strong>114487047</strong></td><td>71,069</td><td>97,611</td><td class="up-text">+37%</td><td>+26,542</td><td>头部持续增长，已是最大贡献者</td></tr>
+      <tr><td>3</td><td><strong>842100244</strong></td><td>11,266</td><td>31,985</td><td class="up-text">+184%</td><td>+20,719</td><td>爆发型，翻3倍</td></tr>
+      <tr><td>4</td><td><strong>938070337</strong></td><td>6,193</td><td>21,898</td><td class="up-text">+254%</td><td>+15,705</td><td>爆发型，从尾部冲入中腰部</td></tr>
+      <tr><td>5</td><td><strong>1122696871</strong></td><td>30,589</td><td>42,887</td><td class="up-text">+40%</td><td>+12,298</td><td>稳健增长型</td></tr>
     </tbody>
   </table>
 
-  <h3 class="fade-in">🟢 TOP5直播打开理由上升最明显</h3>
+  <h3 class="fade-in" style="margin-top:36px;">🔴 TOP5打开理由下降</h3>
   <table class="data-table fade-in">
-    <thead>
-      <tr><th>#</th><th>主播ID</th><th>WK19</th><th>WK20</th><th>增幅</th><th>直播天数</th><th>亮点</th></tr>
-    </thead>
+    <thead><tr><th>#</th><th>主播ID</th><th>WK19</th><th>WK20</th><th>降幅</th><th>减量</th><th>判断</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>741763584</td><td>36,717</td><td>143,780</td><td class="up-text">+291.6%</td><td>7→7</td><td>同样全勤，打开理由翻了3倍</td></tr>
-      <tr><td>2</td><td>366874440</td><td>16,596</td><td>79,945</td><td class="up-text">+381.7%</td><td>7→7</td><td>近4倍增长，可能有爆款</td></tr>
-      <tr><td>3</td><td>540042297</td><td>7,266</td><td>33,812</td><td class="up-text">+365.3%</td><td>7→7</td><td>从小主播到大影响力</td></tr>
-      <tr><td>4</td><td>842100244</td><td>11,266</td><td>31,985</td><td class="up-text">+183.9%</td><td>7→7</td><td>翻倍增长</td></tr>
-      <tr><td>5</td><td>580962118</td><td>92,158</td><td>122,333</td><td class="up-text">+32.7%</td><td>7→7</td><td>稳健增长的大主播</td></tr>
+      <tr><td>1</td><td><strong>409539811</strong></td><td>81,541</td><td>46,062</td><td class="down-text">-43.5%</td><td>-35,479</td><td>⚠️头部大幅萎缩，总量第二大</td></tr>
+      <tr><td>2</td><td><strong>3351403984</strong></td><td>58,195</td><td>37,130</td><td class="down-text">-36.2%</td><td>-21,065</td><td>头部稳步下滑</td></tr>
+      <tr><td>3</td><td><strong>288159257</strong></td><td>15,587</td><td>3,211</td><td class="down-text">-79.4%</td><td>-12,376</td><td>⚠️腰部接近停播</td></tr>
+      <tr><td>4</td><td><strong>3209023360</strong></td><td>9,553</td><td>59</td><td class="down-text">-99.4%</td><td>-9,494</td><td>🔴几乎完全停播</td></tr>
+      <tr><td>5</td><td><strong>395184594</strong></td><td>18,346</td><td>9,021</td><td class="down-text">-50.8%</td><td>-9,325</td><td>腰腰减半</td></tr>
     </tbody>
   </table>
 
   <h3 class="fade-in" style="margin-top:36px;">⚠️ 停播预警</h3>
   <table class="data-table fade-in">
-    <thead><tr><th>主播ID</th><th>WK19直播天数</th><th>WK20直播天数</th><th>变化</th></tr></thead>
+    <thead><tr><th>主播ID</th><th>WK19</th><th>WK20</th><th>判断</th></tr></thead>
     <tbody>
-      <tr><td>261859377</td><td>6天</td><td class="down-text">0天</td><td>完全停播</td></tr>
-      <tr><td>1223978581</td><td>5天</td><td class="down-text">0天</td><td>完全停播</td></tr>
-      <tr><td>4739962012</td><td>5天</td><td class="down-text">0天</td><td>完全停播</td></tr>
-      <tr><td>649555233</td><td>7天</td><td class="down-text">1天</td><td>几乎停播</td></tr>
+      <tr><td>4116402743</td><td>402</td><td class="down-text">0</td><td>中小主播停播</td></tr>
+      <tr><td>2067047848</td><td>313</td><td class="down-text">0</td><td>中小主播停播</td></tr>
+      <tr><td>583690053</td><td>177</td><td class="down-text">0</td><td>中小主播停播</td></tr>
+      <tr><td>4739962012</td><td>136</td><td class="down-text">0</td><td>中小主播停播</td></tr>
+      <tr><td>1223978581</td><td>98</td><td class="down-text">0</td><td>小主播停播</td></tr>
     </tbody>
   </table>
 
-  <div class="insight-box fade-in">
-    <h4>🔍 重合规律</h4>
-    <p><strong>下降者的共性：</strong>全勤直播（7→7天）但打开理由值跌 → 不是播少了，而是<strong>内容吸引力下降</strong></p>
-    <p><strong>上升者的共性：</strong>同样全勤（7→7天）但打开理由值暴涨 → <strong>直播天数不变，纯靠单场质量飙升</strong></p>
-    <p><strong>核心矛盾：</strong>同样的7天直播频次，一半涨一半跌 → <strong>频次不是打开理由的决定因素，内容质量才是</strong></p>
-  </div>
+  <h3 class="fade-in" style="margin-top:36px;">🆕 新入局TOP5</h3>
+  <table class="data-table fade-in">
+    <thead><tr><th>主播ID</th><th>WK20打开理由</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>2096083634</td><td>805</td><td>新主播，小规模入局</td></tr>
+      <tr><td>5018322388</td><td>493</td><td>新主播</td></tr>
+      <tr><td>4682622702</td><td>448</td><td>新主播</td></tr>
+      <tr><td>1233996345</td><td>345</td><td>新主播</td></tr>
+      <tr><td>2540390574</td><td>147</td><td>新主播</td></tr>
+    </tbody>
+  </table>
 </section>
 
-<!-- ===== 行动建议 ===== -->
+<!-- ===== 调研方向 ===== -->
 <section id="action" class="section">
   <div class="section-header fade-in">
-    <div class="section-tag">🎯 调研方向与行动建议</div>
-    <h2>接下来朝哪里去核实？</h2>
+    <div class="section-tag action">🎯 调研方向</div>
+    <h2>接下来去问谁？问什么？</h2>
+    <p>数据告诉你"变了"，去聊才能知道"为什么变了"</p>
   </div>
   <div class="card-grid fade-in">
     <div class="card">
       <span class="priority-tag high">最高优先</span>
-      <h3 style="margin-top:12px">为什么全勤但没人打开？</h3>
-      <p>调研3209023360（-99.4%）和288159257（-79.4%）——直播选题变了？时段变了？用户偏好变了？</p>
+      <h3 style="margin-top:12px">540042297为什么爆发365%？</h3>
+      <p>从7266→33812，是内容策略变了？算法推荐加强？还是外部事件引流？这类爆发型个案的复制路径最重要</p>
     </div>
     <div class="card">
       <span class="priority-tag high">最高优先</span>
-      <h3 style="margin-top:12px">T2腰部为什么停滞？</h3>
-      <p>154人下降、+0.1% → 腰部主播集体失去吸引力，是不是中腰部内容供给过剩/同质化？</p>
+      <h3 style="margin-top:12px">409539811为什么暴跌43.5%？</h3>
+      <p>81,541→46,062，头部第二大主播大幅萎缩 → 是直播频率下降了？内容质量下滑？还是被其他主播分流？</p>
     </div>
     <div class="card">
       <span class="priority-tag medium">高优先</span>
-      <h3 style="margin-top:12px">为什么暴涨3-4倍？</h3>
-      <p>调研741763584（+292%）和366874440（+382%）——爆款话题？新粉丝涌入？平台推荐倾斜？</p>
+      <h3 style="margin-top:12px">腰部-9.8%的趋势是否持续？</h3>
+      <p>如果连续3周腰部在跌 → 需要腰部扶持策略 → 流量倾斜、内容辅导、开播频率提醒等干预</p>
     </div>
     <div class="card">
       <span class="priority-tag medium">高优先</span>
-      <h3 style="margin-top:12px">为什么停播？</h3>
-      <p>跟进4位停播主播——档期问题？运营问题？还是主动退出？</p>
+      <h3 style="margin-top:12px">ID名单变化是否影响结论？</h3>
+      <p>旧名单→新名单结论反转(-10.3%→+0.76%) → 需确认名单更新逻辑 → 是业务调整还是口径变化？</p>
     </div>
     <div class="card">
-      <span class="priority-tag low">需数据</span>
-      <h3 style="margin-top:12px">一级类目分布</h3>
-      <p>申请权限后补充——哪个类目涨最多？哪个类目跌最狠？是音乐涨知识跌还是反之？</p>
+      <span class="priority-tag low">中优先</span>
+      <h3 style="margin-top:12px">3209023360和288159257为什么接近停播？</h3>
+      <p>-99.4%和-79.4% → 是主播主动停播还是被算法淘汰？需要跟进23个停播主播的共性</p>
     </div>
   </div>
 </section>
 
 <div class="footer">
   <p>🦐 虾团队 · 泛知识·直播打开理由拆解分析 · WK19(05/11-05/17)→WK20(05/18-05/24)</p>
-  <p>数据来源：kscdm_hudi.session_intention_1d_author_detail · KESS Agent取数 · 2026-05-26</p>
+  <p>数据来源：kscdm_hudi.session_intention_1d_author_detail · 474个泛知识主播(新名单) · 直播类型 · KESS Agent取数 · 2026-05-26</p>
+  <p>⚠️ ID名单从406人→474人(新增139人/移除71人)，结论方向反转(-10.3%→+0.76%)</p>
 </div>
 
 <script>
@@ -284,62 +385,44 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-// 瀑布桥图：WK19→WK20的变化分解
+// 桥图：T分层对比
 const bridgeChart = echarts.init(document.getElementById('chart-bridge'));
 bridgeChart.setOption({
   backgroundColor: 'transparent',
-  title: { text: 'WK19→WK20 直播打开理由变化分解', left: 'center', textStyle: { color: '#e8e8f0', fontSize: 14 } },
+  title: { text: 'WK19→WK20 打开理由变化分解：头部涨，腰部跌', left: 'center', textStyle: { color: '#e8e8f0', fontSize: 13 } },
   tooltip: { trigger: 'axis' },
-  xAxis: { type: 'category', data: ['WK19总量', '上升贡献', '下降贡献', 'WK20总量'], axisLine: { lineStyle: { color: '#2a2a3a' } }, axisLabel: { color: '#8888a0' } },
-  yAxis: { type: 'value', axisLine: { lineStyle: { color: '#2a2a3a' } }, axisLabel: { color: '#8888a0', formatter: v => (v/10000).toFixed(0)+'万' }, splitLine: { lineStyle: { color: '#1a1a28' } } },
+  xAxis: { type: 'category', data: ['WK19总量\n1,693,026', '头部增量\n+50,448', '腰部减量\n-37,669', '尾部增量\n+79', 'WK20总量\n1,705,884'], axisLine: { lineStyle: { color: '#2a2a3a' } }, axisLabel: { color: '#8888a0' } },
+  yAxis: { type: 'value', axisLine: { lineStyle: { color: '#2a2a3a' } }, axisLabel: { color: '#8888a0' }, splitLine: { lineStyle: { color: '#1a1a28' } } },
   series: [{
     type: 'bar', barWidth: 50,
     data: [
-      { value: 1753287, itemStyle: { color: '#2196f3' } },
-      { value: 500000, itemStyle: { color: '#4caf50' } },
-      { value: -269429, itemStyle: { color: '#f44336' } },
-      { value: 1983858, itemStyle: { color: '#4caf50' } }
+      { value: 1693026, itemStyle: { color: '#2196f3' } },
+      { value: 50448, itemStyle: { color: '#4caf50' } },
+      { value: -37669, itemStyle: { color: '#f44336' } },
+      { value: 79, itemStyle: { color: '#4caf50' } },
+      { value: 1705884, itemStyle: { color: '#ff9800' } }
     ],
-    label: { show: true, position: 'top', color: '#e8e8f0', formatter: p => (p.value/10000).toFixed(1)+'万' }
+    label: { show: true, position: 'top', color: '#e8e8f0', formatter: p => Math.abs(p.value).toFixed(0) }
   }]
 });
 
-// 饼图：人群占比
-const pieChart = echarts.init(document.getElementById('chart-pie'));
-pieChart.setOption({
-  backgroundColor: 'transparent',
-  title: { text: '人群占比分布', left: 'center', textStyle: { color: '#e8e8f0', fontSize: 14 } },
-  tooltip: { trigger: 'item', formatter: '{b}: {c}人 ({d}%)' },
-  series: [{
-    type: 'pie', radius: ['40%', '70%'], center: ['50%', '55%'],
-    data: [
-      { value: 166, name: '上升', itemStyle: { color: '#4caf50' } },
-      { value: 238, name: '下降', itemStyle: { color: '#f44336' } }
-    ],
-    label: { color: '#e8e8f0', fontSize: 13, formatter: '{b}\n{c}人 ({d}%)' },
-    labelLine: { lineStyle: { color: '#8888a0' } }
-  }]
-});
-
-// T分层柱状图
+// T分层对比图
 const tierChart = echarts.init(document.getElementById('chart-tier'));
 tierChart.setOption({
   backgroundColor: 'transparent',
+  title: { text: 'T分层：头部涨+3.9%，腰部跌-9.8%', left: 'center', textStyle: { color: '#e8e8f0', fontSize: 13 } },
   tooltip: { trigger: 'axis' },
-  legend: { data: ['WK19打开理由', 'WK20打开理由', '变化率'], textStyle: { color: '#8888a0' }, top: 10 },
-  xAxis: { type: 'category', data: ['T1·头部(81人)', 'T2·腰部(243人)', 'T3·尾部(82人)'], axisLine: { lineStyle: { color: '#2a2a3a' } }, axisLabel: { color: '#8888a0' } },
-  yAxis: [
-    { type: 'value', name: '打开理由(万)', axisLabel: { color: '#8888a0' }, splitLine: { lineStyle: { color: '#1a1a28' } } },
-    { type: 'value', name: '变化率%', axisLabel: { color: '#8888a0' }, splitLine: { show: false } }
-  ],
+  legend: { data: ['WK19', 'WK20'], textStyle: { color: '#8888a0' }, top: 30 },
+  grid: { top: 60, bottom: 30 },
+  xAxis: { type: 'category', data: ['头部(74人)', '腰部(224人)', '尾部(76人)'], axisLine: { lineStyle: { color: '#2a2a3a' } }, axisLabel: { color: '#8888a0' } },
+  yAxis: { type: 'value', axisLine: { lineStyle: { color: '#2a2a3a' } }, axisLabel: { color: '#8888a0' }, splitLine: { lineStyle: { color: '#1a1a28' } } },
   series: [
-    { name: 'WK19打开理由', type: 'bar', data: [134.66, 40.52, 0.31], itemStyle: { color: '#2196f3' }, barWidth: 30 },
-    { name: 'WK20打开理由', type: 'bar', data: [157.09, 40.55, 1.21], itemStyle: { color: '#4caf50' }, barWidth: 30 },
-    { name: '变化率', type: 'line', yAxisIndex: 1, data: [16.7, 0.1, 386.8], lineStyle: { color: '#ff9800' }, itemStyle: { color: '#ff9800' }, symbol: 'circle', symbolSize: 8 }
+    { name: 'WK19', type: 'bar', data: [1304694, 386331, 2001], itemStyle: { color: '#2196f3' } },
+    { name: 'WK20', type: 'bar', data: [1355142, 348662, 2080], itemStyle: { color: '#ff9800' } }
   ]
 });
 
-window.addEventListener('resize', () => { bridgeChart.resize(); pieChart.resize(); tierChart.resize(); });
+window.addEventListener('resize', () => { bridgeChart.resize(); tierChart.resize(); });
 </script>
 </body>
 </html>
